@@ -4,6 +4,7 @@ import {MATIERES,DOMAINS,HOOKS} from '../data';
 import {INFO} from '../matieres-info';
 import {FICHES,DOM_COLORS} from '../matieres3d';
 import {PageHead,motion,norm,slug,reduced} from '../ui';
+import {track} from '../stats';
 import './Matieres.css';
 
 // Le moteur 3D et ses modèles ne sont chargés qu'à l'ouverture d'une fiche.
@@ -51,7 +52,7 @@ export default function Matieres(){
   const narrow=()=>window.innerWidth<=760;
   const show=()=>setTimeout(()=>{const el=detail.current;if(!el)return;const top=el.getBoundingClientRect().top;
     if(narrow()||top<0||top>window.innerHeight*.6)el.scrollIntoView({behavior:motion(),block:'start'})},40);
-  const pick=m=>{setClosed(false);setParam('m',m.slug);show()};
+  const pick=m=>{setClosed(false);setParam('m',m.slug);show();track('Matière ouverte',{matiere:m.n})};
   const close=()=>{
     const s=cur.slug;setClosed(true);setParam('m',null);
     // Le focus revient sur la matière qu'on vient de fermer (ou sur le message qui remplace la fiche).

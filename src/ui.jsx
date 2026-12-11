@@ -1,6 +1,7 @@
 import {useState,useEffect,useRef} from 'react';
 import {Link,useLocation} from './router';
 import {SOURCES,CALENDRIER} from './data';
+import {track} from './stats';
 
 export const reduced=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export const motion=()=>reduced()?'auto':'smooth';
@@ -143,13 +144,13 @@ export function Nav(){
         <Link to="/" className="home-link" aria-label="Les petits génies, accueil"><Brandmark/></Link>
         <nav aria-label="Pages" className="mainnav">
           {PAGES.slice(1).map(p=><Link key={p.to} to={p.to} className="navlink" aria-current={path===p.to?'page':undefined}>{p.nav}</Link>)}
-          <Link to="/candidater" className="cta">Vœux 2027</Link>
+          <Link to="/candidater" className="cta" onClick={()=>track('Bouton Vœux 2027')}>Vœux 2027</Link>
         </nav>
       </div>
     </header>
     <header className="m-head">
       <Link to="/" className="home-link" aria-label="Les petits génies, accueil"><Brandmark sep={false}/></Link>
-      <Link to="/candidater" className="cta">Vœux 2027</Link>
+      <Link to="/candidater" className="cta" onClick={()=>track('Bouton Vœux 2027')}>Vœux 2027</Link>
     </header>
     {group&&<nav className="rubriques" aria-label="Rubriques">
       {GROUPS[group].map(([to,l])=><Link key={to} to={to} aria-current={path===to?'page':undefined}>{l}</Link>)}

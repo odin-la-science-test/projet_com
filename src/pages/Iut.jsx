@@ -5,6 +5,7 @@ import {IUTS,psupLink} from '../data';
 import {VIEW,DEPS,FRANCE,IDF,INSET,PINS,project} from '../france-deps';
 import {IUT_EXTRA} from './iut-extra';
 import {PageHead,motion,onKey,fmt,norm,Num} from '../ui';
+import {track} from '../stats';
 
 const SORTS={
   nom:['Nom de ville',(a,b)=>a.c.localeCompare(b.c)],
@@ -47,6 +48,7 @@ export default function Iut(){
   // Depuis la carte : la fiche est à côté sur grand écran. Depuis la liste : on remonte toujours jusqu'à la fiche.
   const pick=(v,fromList)=>{
     setParam('id',v);
+    track('IUT consulté',{iut:IUTS.find(x=>x.id===v)?.c||v});
     const wide=window.innerWidth>=860;
     if(fromList||!wide)setTimeout(()=>card.current?.scrollIntoView({behavior:motion(),block:fromList&&wide?'center':'start'}),40);
   };
@@ -211,6 +213,6 @@ function IutCard({i,cardRef}){
       <ul>{x.contraintes.map(t=><li key={t}><span className="b-d" aria-hidden="true"/><span className="b-m" aria-hidden="true"><CheckIco/></span><span>{t}</span></li>)}</ul>
     </div>}
     {x.sources&&<p className="src">{x.sources}</p>}
-    {i.code&&<a className="psup" target="_blank" rel="noreferrer" href={psupLink(i.code)}>Fiche Parcoursup <span className="sr">(nouvel onglet)</span><ExtIco/></a>}
+    {i.code&&<a className="psup" data-umami-event="Fiche Parcoursup" data-umami-event-iut={i.c} target="_blank" rel="noreferrer" href={psupLink(i.code)}>Fiche Parcoursup <span className="sr">(nouvel onglet)</span><ExtIco/></a>}
   </article>);
 }
