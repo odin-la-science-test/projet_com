@@ -9,7 +9,9 @@ export const fmt=n=>n.toLocaleString('fr-FR');
 export const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 export const slug=s=>norm(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 
-// Ordre de lecture conseillé : sert au menu et aux liens « page suivante ».
+export const SITE='Les petits génies';
+
+// Ordre de lecture conseillé : sert au menu, au numéro de « lame » et aux liens « page suivante ».
 export const PAGES=[
   {to:'/',nav:'Accueil',title:'Accueil'},
   {to:'/pour-moi',nav:'Pour moi ?',title:'Est-ce fait pour moi ?'},
@@ -20,16 +22,38 @@ export const PAGES=[
   {to:'/candidater',nav:'Candidater',title:'Candidater en 2027'},
   {to:'/faq',nav:'FAQ',title:'Foire aux questions'}
 ];
+const pageOf=path=>PAGES.find(p=>p.to===path);
+
+/* ---------- Version téléphone : onglets, rubriques, page suivante ---------- */
+// Rubriques regroupées sous un même onglet (barre segmentée sous l'en-tête).
+const GROUPS={
+  formation:[['/programme','Programme'],['/matieres','Matières'],['/pour-moi','Pour moi ?']],
+  plus:[['/debouches','Débouchés'],['/faq','Questions']]
+};
+const groupOf=path=>Object.keys(GROUPS).find(g=>GROUPS[g].some(([to])=>to===path));
+// Enchaînement des pages sur téléphone (suit l'ordre des onglets).
+const M_NEXT={'/programme':'/matieres','/matieres':'/pour-moi','/pour-moi':'/programme','/iut':'/candidater','/candidater':'/faq','/debouches':'/faq'};
+
+const ico=(paths,sw=1.7)=><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round">{paths}</svg>;
+const TABS=[
+  {to:'/',label:'Accueil',on:p=>p==='/',icon:<path d="M4 11.5 12 4l8 7.5V20h-5v-6H9v6H4z"/>},
+  {to:'/programme',label:'Formation',on:p=>groupOf(p)==='formation',icon:<><path d="M5 4h10a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h10"/></>},
+  {to:'/iut',label:'IUT',on:p=>p==='/iut',icon:<><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></>},
+  {to:'/candidater',label:'Vœux',on:p=>p==='/candidater',icon:<><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M4 10h16"/></>},
+  {to:'/debouches',label:'Plus',on:p=>groupOf(p)==='plus',icon:<><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></>}
+];
+
+export function TabBar(){
+  const {path}=useLocation();
+  return(<nav className="tabbar" aria-label="Navigation principale">
+    {TABS.map(t=>{const on=t.on(path);return(
+      <Link key={t.to} to={t.to} aria-current={on?'page':undefined}><span aria-hidden="true">{ico(t.icon)}</span>{t.label}</Link>
+    )})}
+  </nav>);
+}
 
 /* ---------- Animations ---------- */
-// Blocs qui apparaissent en fondu quand on les fait défiler, en cascade dans un même groupe.
-const REVEAL=[
-  '.hero .wrap>:not(ul):not(.hero-logo)','.figs>li','.paths>li','.phead .wrap>*',
-  '.block-s>h2','.grid2>*','.grid3>*','.home-grid>*','.cards>li','.comp>li','.steps3>li','.tips>li',
-  '.cal>li','.jury>li','.faq>details','.insert','.callout','.mapgrid>*','.timeline','.panel',
-  '.filters','.tablewrap','.matgrid','.nextprev>*','.notfound>*','.sectors','.career-grid>*','.masters>li','.schools>li','.themes','.faqgroup>h2','.mat-layout'
-].join(',');
-
+// Blocs marqués data-reveal : apparaissent en fondu au défilement, en cascade entre frères.
 export function useReveal(key){
   useEffect(()=>{
     if(reduced()||!('IntersectionObserver' in window))return;
@@ -40,18 +64,19 @@ export function useReveal(key){
       const done=ev=>{if(ev.target!==el)return;el.removeEventListener('transitionend',done);el.classList.remove('rv','in');el.style.removeProperty('--d')};
       el.addEventListener('transitionend',done);
     }),{rootMargin:'0px 0px -6% 0px',threshold:.06});
-    document.querySelectorAll('main '+REVEAL.split(',').join(',main ')).forEach(el=>{
-      if(el.classList.contains('rv'))return;
-      const i=Array.prototype.indexOf.call(el.parentElement.children,el);
-      el.style.setProperty('--d',Math.min(i,8)*70+'ms');
+    const t=setTimeout(()=>document.querySelectorAll('main [data-reveal]').forEach(el=>{
+      if(el.classList.contains('rv')||el.dataset.revealed)return;
+      el.dataset.revealed='1';
+      const sib=[...el.parentElement.children].filter(c=>c.hasAttribute('data-reveal'));
+      el.style.setProperty('--d',Math.min(sib.indexOf(el),8)*70+'ms');
       el.classList.add('rv');io.observe(el);
-    });
-    return()=>io.disconnect();
+    }),0);
+    return()=>{clearTimeout(t);io.disconnect()};
   },[key]);
 }
 
 // Nombre animé : compte depuis 0 quand il devient visible, puis de l'ancienne à la nouvelle valeur.
-const NUM=/\d+(?:[\s ]\d{3})*/g;
+const NUM=/\d+(?:[\s ]\d{3})*/g;
 const nums=s=>(String(s).match(NUM)||[]).map(m=>+m.replace(/\D/g,""));
 const draw=(s,vals)=>{let i=0;return String(s).replace(NUM,()=>fmt(Math.round(vals[i++])))};
 export function Num({v,dur=1100}){
@@ -88,78 +113,105 @@ export function dateRange(a,b){
   return a===b?day(a).toLocaleDateString('fr-FR',y):day(a).toLocaleDateString('fr-FR',o)+' → '+day(b).toLocaleDateString('fr-FR',y);
 }
 
+/* ---------- Logo ---------- */
+// Pictogramme + « Les petits génies ». light : version claire pour fond sombre.
+export function Brandmark({light=false,sep=true}){
+  const v=light?'-light':'';
+  return(<span className="brandmark" aria-hidden="true">
+    <img className="bm-ico" src={`/brand/microscope${v}.webp`} alt="" width="294" height="316"/>
+    {sep&&<span className="bm-sep"/>}
+    <span className="bm-words">
+      <span className="bm-top"><span className="bm-les">Les petits</span><img className="bm-sprig" src={`/brand/sprig${v}.webp`} alt="" width="142" height="146"/></span>
+      <span className="bm-gen">génies</span>
+    </span>
+  </span>);
+}
+// Logo complet avec la baseline, sur fond sombre (accueil, pied de page).
+export function Lockup({small=false,className=''}){
+  return(<div role="img" aria-label="Les petits génies, l’actualité du BUT Génie biologique" className={'lockup'+(small?' sm':'')+(className?' '+className:'')}>
+    <Brandmark light/>
+    <span className="bm-base" aria-hidden="true">L’actualité du BUT Génie biologique</span>
+  </div>);
+}
+
 /* ---------- Navigation ---------- */
 export function Nav(){
-  const [open,setOpen]=useState(false),{path}=useLocation(),bar=useRef(null),head=useRef(null);
-  useEffect(()=>{
-    let raf=0;
-    const f=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{
-      const max=document.documentElement.scrollHeight-innerHeight;
-      bar.current?.style.setProperty('--p',max>0?Math.min(1,scrollY/max):0);
-      head.current?.classList.toggle('scrolled',scrollY>8);
-    })};
-    f();window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);
-    return()=>{cancelAnimationFrame(raf);window.removeEventListener('scroll',f);window.removeEventListener('resize',f)};
-  },[path]);
-  useEffect(()=>setOpen(false),[path]);
-  useEffect(()=>{
-    if(!open)return;
-    const close=e=>e.key==='Escape'&&setOpen(false);
-    window.addEventListener('keydown',close);return()=>window.removeEventListener('keydown',close);
-  },[open]);
-  return(<header className="nav" ref={head}>
-    <Link to="/" className="brand" aria-label="Sous la Lamelle, accueil"><img src="/logo.webp" alt="" width="141" height="40"/></Link>
-    <button className="burger" aria-expanded={open} aria-controls="menu" onClick={()=>setOpen(!open)}>
-      <span className="sr">Menu</span><i/><i/><i/>
-    </button>
-    <nav id="menu" aria-label="Pages" className={open?'open':''}>
-      {PAGES.slice(1).map(p=><Link key={p.to} to={p.to} className={path===p.to?'on':''} aria-current={path===p.to?'page':undefined}>{p.nav}</Link>)}
+  const {path}=useLocation(),group=groupOf(path);
+  return(<>
+    <header className="topbar">
+      <div className="topbar-in">
+        <Link to="/" className="home-link" aria-label="Les petits génies, accueil"><Brandmark/></Link>
+        <nav aria-label="Pages" className="mainnav">
+          {PAGES.slice(1).map(p=><Link key={p.to} to={p.to} className="navlink" aria-current={path===p.to?'page':undefined}>{p.nav}</Link>)}
+          <Link to="/candidater" className="cta">Vœux 2027</Link>
+        </nav>
+      </div>
+    </header>
+    <header className="m-head">
+      <Link to="/" className="home-link" aria-label="Les petits génies, accueil"><Brandmark sep={false}/></Link>
       <Link to="/candidater" className="cta">Vœux 2027</Link>
-    </nav>
-    <span className="progress" ref={bar} aria-hidden="true"/>
-  </header>);
+    </header>
+    {group&&<nav className="rubriques" aria-label="Rubriques">
+      {GROUPS[group].map(([to,l])=><Link key={to} to={to} aria-current={path===to?'page':undefined}>{l}</Link>)}
+    </nav>}
+  </>);
 }
 
-export function PageHead({title,intro,kicker}){
-  const {path}=useLocation(),p=PAGES.find(x=>x.to===path);
-  return(<header className="phead">
-    <div className="wrap">
-      <nav aria-label="Fil d’Ariane" className="crumbs"><Link to="/">Accueil</Link><span aria-hidden="true"> / </span><span aria-current="page">{p?.nav}</span></nav>
-      {kicker&&<p className="kicker">{kicker}</p>}
-      <h1 tabIndex="-1" id="page-title">{title}</h1>
-      {intro&&<p className="pintro">{intro}</p>}
+// En-tête de page : fil d'Ariane + titre + numéro de « lame » (ordinateur), version compacte (téléphone).
+export function PageHead({kicker,title,intro,mIntro}){
+  const {path}=useLocation(),i=PAGES.findIndex(x=>x.to===path),p=PAGES[i];
+  const n=String(i+1).padStart(2,'0'),tot=String(PAGES.length).padStart(2,'0');
+  return(<>
+    <header className="phead">
+      <div className="wrap phead-in">
+        <nav aria-label="Fil d’Ariane" className="crumbs"><Link to="/">Accueil</Link><span aria-hidden="true">/</span><span aria-current="page">{p?.nav}</span></nav>
+        <div className="phead-row">
+          <div className="phead-txt">
+            {kicker&&<p className="kick">{kicker}</p>}
+            <h1 tabIndex="-1" data-page-title>{title}</h1>
+            {intro&&<p className="phead-intro">{intro}</p>}
+          </div>
+          <div className="lame" aria-hidden="true">
+            <div className="lame-lbl"><span>LAME</span><b>{n}<small>/{tot}</small></b></div>
+            <div className="lame-spec"><span><i/><i/><i/><i/></span></div>
+          </div>
+        </div>
+      </div>
+    </header>
+    <div className="m-phead">
+      {kicker&&<p className="kick">{kicker}</p>}
+      <h1 tabIndex="-1" data-page-title>{title}</h1>
+      {(mIntro||intro)&&<p>{mIntro||intro}</p>}
     </div>
-  </header>);
+  </>);
 }
 
+const arrow=ico(<><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></>,2);
 export function NextPrev(){
   const {path}=useLocation(),i=PAGES.findIndex(p=>p.to===path);
   if(i<0)return null;
-  const prev=PAGES[i-1],next=PAGES[i+1];
-  return(<nav className="wrap nextprev" aria-label="Pages voisines">
-    {prev?<Link to={prev.to} className="np prev"><small>← Précédent</small><b>{prev.title}</b></Link>:<span/>}
-    {next&&<Link to={next.to} className="np next"><small>Suivant →</small><b>{next.title}</b></Link>}
-  </nav>);
-}
-
-export function ToTop(){
-  const [show,setShow]=useState(false);
-  useEffect(()=>{const f=()=>setShow(window.scrollY>900);f();window.addEventListener('scroll',f,{passive:true});return()=>window.removeEventListener('scroll',f)},[]);
-  return <button className={'totop'+(show?' show':'')} onClick={()=>window.scrollTo({top:0,behavior:motion()})} aria-label="Revenir en haut" tabIndex={show?0:-1}>↑</button>;
+  const prev=PAGES[i-1],next=PAGES[i+1],mn=pageOf(M_NEXT[path]);
+  return(<>
+    <nav className="wrap nextprev" aria-label="Pages voisines">
+      {prev?<Link to={prev.to} className="np prev lift"><small>← Précédent</small><b>{prev.title}</b></Link>:<div/>}
+      {next?<Link to={next.to} className="np next lift"><small>Suivant →</small><b>{next.title}</b></Link>:<div/>}
+    </nav>
+    {mn&&<Link to={mn.to} className="m-next"><span><small>Suivant</small>{mn.title}</span>{arrow}</Link>}
+  </>);
 }
 
 export function Footer(){
-  return(<footer>
-    <div className="wrap fgrid">
-      <div>
-        <img className="flogo" src="/logo-full-light.webp" alt="Sous la Lamelle, l’actualité du BUT Génie biologique" width="240" height="74" loading="lazy"/>
+  return(<footer className="foot">
+    <div className="wrap foot-in">
+      <div className="foot-col">
+        <Lockup small/>
         <p>Guide indépendant sur le BUT Génie biologique, parcours Biologie médicale et biotechnologie. Les chiffres changent chaque année : vérifie toujours sur la fiche Parcoursup de l’IUT avant de faire tes vœux. La répartition des matières par année est une synthèse et varie selon les IUT.</p>
       </div>
-      <div>
+      <div className="foot-col">
         <h2>Pages</h2>
-        <ul className="flinks">{PAGES.map(p=><li key={p.to}><Link to={p.to}>{p.title}</Link></li>)}</ul>
+        <ul>{PAGES.map(p=><li key={p.to}><Link to={p.to}>{p.title}</Link></li>)}</ul>
       </div>
-      <div>
+      <div className="foot-col">
         <h2>Sources (décembre 2026)</h2>
         <ul>{SOURCES.map(([l,u])=><li key={u}><a href={u} target="_blank" rel="noreferrer">{l}</a></li>)}</ul>
       </div>

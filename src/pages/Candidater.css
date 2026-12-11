@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Candidater en 2027 (/candidater)
+   ========================================================================== */
+
+/* ---------- Calendrier (ordinateur : frise verticale) ---------- */
+.pg-cand .cd-cal{padding-top:56px;display:flex;flex-direction:column;gap:36px}
+.pg-cand .cd-tl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.pg-cand .cd-tl>li{display:flex;flex-wrap:wrap;gap:6px 32px}
+.pg-cand .cd-tl time{flex:0 0 250px;font:500 15px/1.5 var(--fm);color:var(--h);text-align:right;padding-top:1px}
+.pg-cand .cd-tl-body{flex:1 1 420px;min-width:0;position:relative;border-left:2px solid var(--line);padding:0 0 30px 30px}
+.pg-cand .cd-tl>li:last-child .cd-tl-body{padding-bottom:0}
+.pg-cand .cd-dot{position:absolute;left:-10px;top:4px;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--sage)}
+.pg-cand .cd-tl-txt{display:flex;flex-direction:column;gap:4px;padding:0 22px}
+.pg-cand .cd-tl-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pg-cand .cd-tl b{font:700 19px/1.3 var(--fh);color:var(--ink)}
+.pg-cand .cd-tl em{font:500 11px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--h);border-radius:999px;padding:6px 10px;white-space:nowrap}
+.pg-cand .cd-tl-txt>span{color:var(--mut);font-size:16px}
+/* Étape à venir (ou en cours) : carte blanche, pastille pleine */
+.pg-cand .cd-tl>li.on time{padding-top:10px}
+.pg-cand .cd-tl>li.on .cd-dot{top:12px;background:var(--h);border-color:var(--h);box-shadow:0 0 0 6px #D6E6D3}
+.pg-cand .cd-tl>li.on .cd-tl-txt{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:-8px 0 0}
+/* Étapes passées : pastille remplie, titre atténué */
+.pg-cand .cd-tl>li.past .cd-dot{background:var(--sage)}
+.pg-cand .cd-tl>li.past b{color:var(--mut)}
+
+/* ---------- Qui peut candidater ? / Ce que regarde le jury ---------- */
+.pg-cand .cd-duo{padding-top:72px;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+.pg-cand .cd-duo>section{flex:1 1 420px;min-width:0;border-radius:20px;padding:32px;display:flex;flex-direction:column}
+.pg-cand .cd-duo .h2{font-size:26px}
+.pg-cand .cd-who{background:var(--glass);gap:22px}
+.pg-cand .cd-who ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.pg-cand .cd-who li{display:flex;gap:12px;align-items:flex-start}
+.pg-cand .cd-ic{flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;border:2.5px solid var(--e)}
+.pg-cand .cd-ic svg{display:none}
+.pg-cand .cd-jury{background:#fff;border:1px solid var(--line);gap:18px}
+.pg-cand .cd-jury-head{display:flex;flex-direction:column;gap:18px}
+.pg-cand .cd-jury-head p{color:var(--mut);font-size:15px;line-height:1.55}
+.pg-cand .cd-jury ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}
+.pg-cand .cd-jury li{display:flex;flex-direction:column;gap:8px}
+.pg-cand .cd-jh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pg-cand .cd-jh b{font:700 17px/1.3 var(--fh)}
+.pg-cand .cd-jh span{font:800 24px/1 var(--fh);letter-spacing:-.02em;color:var(--h)}
+.pg-cand .cd-bar{height:10px;background:var(--glass);border-radius:9px;overflow:hidden}
+.pg-cand .cd-bar span{display:block;height:100%;background:var(--h);border-radius:9px}
+.pg-cand .cd-jury li>p{font-size:15px;line-height:1.5;color:var(--mut)}
+
+/* ---------- 5 conseils ---------- */
+.pg-cand .cd-tips,.pg-cand .cd-prat{padding-top:72px;display:flex;flex-direction:column;gap:28px}
+.pg-cand .cd-tips ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-bottom:1px solid var(--line)}
+.pg-cand .cd-tips li{display:flex;gap:20px;align-items:flex-start;padding:20px 4px;border-top:1px solid var(--line)}
+.pg-cand .cd-tips li>span{flex:none;font:800 36px/1 var(--fh);letter-spacing:-.03em;color:var(--sage);width:40px}
+.pg-cand .cd-tips li>p{font-size:18px;line-height:1.55;max-width:80ch}
+
+/* ---------- En pratique : coût, 2e/3e année, contact ---------- */
+.pg-cand .cd-prat>h2{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pg-cand .cd-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.pg-cand .cd-cards>article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pg-cand .cd-cards h3{font:700 17px/1.3 var(--fh);letter-spacing:-.005em;color:var(--ink)}
+.pg-cand .cd-cards p{color:var(--txt)}
+.pg-cand .cd-cards p>b{color:var(--h)}
+
+/* ==========================================================================
+   Téléphone
+   ========================================================================== */
+@media (max-width:760px){
+  .pg-cand{display:flex;flex-direction:column;gap:32px}
+  .pg-cand .h2,.pg-cand .cd-duo .h2{font-size:clamp(19px,5.4vw,21px);line-height:1.2}
+
+  /* Calendrier : carte « Prochaine étape » + liste numérotée */
+  .pg-cand .cd-cal{padding-top:0;gap:14px}
+  .pg-cand .cd-next{display:flex;flex-direction:column;gap:10px;background:var(--h);color:#fff;border-radius:24px;padding:20px}
+  .pg-cand .cd-next em{align-self:flex-start;font:500 11px/1 var(--fm);letter-spacing:.1em;text-transform:uppercase;color:var(--h);background:#fff;border-radius:999px;padding:7px 11px}
+  .pg-cand .cd-next time{font:800 clamp(23px,7vw,28px)/1.1 var(--fh);letter-spacing:-.02em}
+  .pg-cand .cd-next b{font:700 17px/1.3 var(--fh)}
+  .pg-cand .cd-next>span{font-size:15px;color:var(--pale3)}
+  .pg-cand .cd-steps{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column}
+  .pg-cand .cd-steps>li{display:flex;gap:14px}
+  .pg-cand .cd-mk{flex:none;display:flex;flex-direction:column;align-items:center;width:28px}
+  .pg-cand .cd-mk>span{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--glass);color:var(--h);font:600 12.5px/1 var(--fm)}
+  .pg-cand .cd-mk>i{flex:1;width:2px;background:var(--line);margin-top:4px}
+  .pg-cand .cd-step{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;padding-bottom:20px}
+  .pg-cand .cd-step time{font:500 13px/1.4 var(--fm);color:var(--h)}
+  .pg-cand .cd-step b{font:700 16.5px/1.3 var(--fh)}
+  .pg-cand .cd-step>span{font-size:15px;color:var(--mut)}
+  .pg-cand .cd-steps>li.past .cd-mk>span{background:var(--sage);color:#fff}
+  .pg-cand .cd-steps>li.past b{color:var(--mut)}
+
+  /* Qui peut candidater / jury : titre au-dessus, liste dans la carte */
+  .pg-cand .cd-duo{padding-top:0;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:32px}
+  .pg-cand .cd-duo>section{flex:none;background:none;border:0;border-radius:0;padding:0;gap:14px}
+  .pg-cand .cd-who ul{background:var(--glass);border-radius:22px;padding:18px;font-size:15.5px;gap:10px}
+  .pg-cand .cd-ic{display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:0;background:var(--glass);color:var(--h)}
+  .pg-cand .cd-ic svg{display:block}
+  .pg-cand .cd-jury-head{gap:4px}
+  .pg-cand .cd-jury-head p{font-size:14px;line-height:1.45}
+  .pg-cand .cd-jury ul{background:#fff;border:1px solid var(--line);border-radius:22px;padding:18px;gap:18px}
+  .pg-cand .cd-jury li{gap:6px}
+  .pg-cand .cd-jh b{font-size:16px}
+  .pg-cand .cd-jh span{font-size:21px}
+  .pg-cand .cd-jury li>p{font-size:14px;line-height:1.45}
+
+  /* Conseils et « En pratique » : bandeaux de cartes qui défilent à l'horizontale */
+  .pg-cand .cd-tips,.pg-cand .cd-prat{padding-top:0;gap:14px}
+  .pg-cand .cd-prat>h2{position:static;width:auto;height:auto;overflow:visible;clip:auto;white-space:normal}
+  .pg-cand .cd-tips ol,.pg-cand .cd-cards{display:flex;flex-direction:row;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px;border:0;scrollbar-width:none}
+  .pg-cand .cd-snap::-webkit-scrollbar{display:none}
+  .pg-cand .cd-tips li,.pg-cand .cd-cards>article{flex:0 0 clamp(210px,76%,310px);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px}
+  .pg-cand .cd-tips li{gap:12px}
+  .pg-cand .cd-tips li>span{font-size:34px;width:auto}
+  .pg-cand .cd-tips li>p{font-size:16px;line-height:1.5;max-width:none}
+  .pg-cand .cd-cards>article{gap:10px}
+  .pg-cand .cd-cards>article.lift:hover{transform:none;box-shadow:none}
+  .pg-cand .cd-cards h3{line-height:1.25;letter-spacing:-.01em}
+  .pg-cand .cd-cards p{font-size:15.5px;line-height:1.5}
+}

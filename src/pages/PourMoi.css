@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Est-ce fait pour moi ? (/pour-moi)
+   ========================================================================== */
+
+/* ---------- Liste à cocher + score ---------- */
+.pg-pourmoi .pm-test{padding-top:56px;display:flex;flex-wrap:wrap;gap:24px}
+.pg-pourmoi .pm-list{flex:1.6 1 480px;min-width:0;border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.pg-pourmoi .pm-opt{display:flex;gap:16px;align-items:center;min-height:68px;padding:14px 18px;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s,background .15s}
+.pg-pourmoi .pm-opt:hover{border-color:var(--h)}
+.pg-pourmoi .pm-opt.on{border-color:var(--h);background:#EEF5EC}
+.pg-pourmoi .pm-opt input{flex:none;width:24px;height:24px;margin:0;accent-color:var(--h);cursor:pointer}
+.pg-pourmoi .pm-n{flex:none;font:500 13px/1 var(--fm);color:var(--e)}
+.pg-pourmoi .pm-t{flex:1;min-width:0;display:flex;align-items:center;gap:16px}
+.pg-pourmoi .pm-t>span{flex:1;min-width:0}
+.pg-pourmoi .pm-t em{flex:none;font:600 12px/1 var(--fb);font-style:normal;color:#8F3526;background:#F7E3DE;border-radius:999px;padding:6px 10px}
+
+/* Carte verte du score */
+.pg-pourmoi .pm-side{flex:1 1 320px;min-width:0;align-self:flex-start;display:flex;flex-direction:column;background:var(--h);color:#fff;border-radius:20px;padding:32px}
+.pg-pourmoi .pm-score{display:flex;flex-direction:column;gap:18px;color:#fff}
+.pg-pourmoi .pm-big{font:800 88px/.9 var(--fh);letter-spacing:-.04em}
+.pg-pourmoi .pm-of{font-size:40px;letter-spacing:0;color:var(--pale2)}
+.pg-pourmoi .pm-body{display:flex;flex-direction:column;gap:18px}
+.pg-pourmoi .pm-segs{display:flex;gap:6px}
+.pg-pourmoi .pm-segs span{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.22);transition:background .25s}
+.pg-pourmoi .pm-segs span.on{background:#fff}
+.pg-pourmoi .pm-msg{color:var(--glass)}
+/* Conseils selon le score (absents à 0 / 6) */
+.pg-pourmoi .pm-more{display:flex;flex-direction:column;gap:18px}
+.pg-pourmoi .pm-more:not(:empty){margin-top:18px}
+.pg-pourmoi .pm-warn{font-size:15px;line-height:1.5;color:var(--glass);background:rgba(255,255,255,.1);border-radius:12px;padding:12px 14px}
+.pg-pourmoi .pm-warn b{font-weight:600;color:#fff}
+.pg-pourmoi .pm-cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px/1.2 var(--fb);text-decoration:none;background:#fff;color:var(--h);align-self:flex-start;transition:background .2s}
+.pg-pourmoi .pm-cta:hover{background:var(--glass);color:var(--ink)}
+
+/* ---------- Ce qui t'attend concrètement ---------- */
+.pg-pourmoi .pm-expect{padding-top:72px;display:flex;flex-direction:column;gap:28px}
+.pg-pourmoi .pm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.pg-pourmoi .pm-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pg-pourmoi .pm-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--glass);color:var(--h)}
+.pg-pourmoi .pm-ico svg{flex:none;display:block}
+.pg-pourmoi .pm-card h3{font:700 20px/1.25 var(--fh);letter-spacing:-.01em;color:var(--ink)}
+.pg-pourmoi .pm-card p{color:var(--txt)}
+
+/* ==========================================================================
+   Téléphone
+   ========================================================================== */
+@media(max-width:760px){
+  .pg-pourmoi{display:flex;flex-direction:column;gap:32px}
+  .pg-pourmoi .h2{font-size:clamp(19px,5.4vw,21px);line-height:1.2;overflow-wrap:break-word}
+
+  .pg-pourmoi .pm-test{padding-top:0;flex-direction:column;flex-wrap:nowrap;gap:32px}
+  .pg-pourmoi .pm-list{flex:none}
+  .pg-pourmoi .pm-opt{gap:14px;min-height:72px;padding:14px 16px;border-radius:18px}
+  .pg-pourmoi .pm-opt input{width:28px;height:28px}
+  .pg-pourmoi .pm-n{display:none}
+  .pg-pourmoi .pm-t{flex-direction:column;align-items:stretch;gap:6px;font-size:15.5px;line-height:1.4}
+  .pg-pourmoi .pm-t em{align-self:flex-start;padding:5px 9px}
+
+  /* La carte se défait : le score devient une barre collée au-dessus de la barre d'onglets. */
+  .pg-pourmoi .pm-side{display:contents}
+  .pg-pourmoi .pm-score{position:sticky;bottom:calc(72px + max(12px,env(safe-area-inset-bottom)));z-index:5;flex-direction:row;align-items:center;gap:16px;background:var(--h);border-radius:20px;padding:14px 18px;box-shadow:0 16px 30px -18px rgba(21,42,31,.7)}
+  .pg-pourmoi .pm-big{font:800 34px/1 var(--fh);letter-spacing:-.03em;white-space:nowrap}
+  .pg-pourmoi .pm-of{font-size:18px;letter-spacing:inherit}
+  .pg-pourmoi .pm-body{flex:1;min-width:0;gap:8px}
+  .pg-pourmoi .pm-segs{gap:4px}
+  .pg-pourmoi .pm-segs span{height:8px;background:rgba(255,255,255,.24)}
+  .pg-pourmoi .pm-msg{font-size:14px}
+
+  .pg-pourmoi .pm-more{gap:14px}
+  .pg-pourmoi .pm-more:not(:empty){margin-top:0}
+  .pg-pourmoi .pm-more:empty{position:absolute}
+  .pg-pourmoi .pm-warn{background:#F7E3DE;color:#8F3526;border-radius:16px;padding:14px 16px}
+  .pg-pourmoi .pm-warn b{color:#8F3526}
+  .pg-pourmoi .pm-cta{display:flex;align-self:stretch;min-height:54px;padding:10px 18px;border-radius:16px;font-size:17px;text-align:center;background:var(--h);color:#fff}
+  .pg-pourmoi .pm-cta:hover{background:var(--ink);color:#fff}
+
+  .pg-pourmoi .pm-expect{padding-top:0;gap:14px}
+  .pg-pourmoi .pm-cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px;scrollbar-width:none}
+  .pg-pourmoi .pm-cards::-webkit-scrollbar{display:none}
+  .pg-pourmoi .pm-card{flex:0 0 clamp(210px,78%,310px);min-width:0;scroll-snap-align:start;border-radius:20px;padding:18px;gap:10px}
+  .pg-pourmoi .pm-card.lift:hover{transform:none;box-shadow:none}
+  .pg-pourmoi .pm-ico{border-radius:14px}
+  .pg-pourmoi .pm-card h3{font-size:17px;overflow-wrap:break-word}
+  .pg-pourmoi .pm-card p{font-size:15.5px;line-height:1.5}
+}

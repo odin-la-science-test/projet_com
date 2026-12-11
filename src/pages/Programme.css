@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Le programme (/programme)
+   ========================================================================== */
+
+/* ---------- Onglets des années ---------- */
+.pg-programme .pg-years{padding-top:56px;display:flex;flex-direction:column;gap:16px}
+.pg-programme .pg-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
+.pg-programme .pg-tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:20px 22px;background:#fff;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;transition:background .2s,border-color .2s}
+.pg-programme .pg-tab:hover{border-color:var(--h)}
+.pg-programme .pg-tab.on{background:var(--h);border-color:var(--h)}
+.pg-programme .pg-yr{font:800 30px/1.1 var(--fh);letter-spacing:-.02em;color:var(--e)}
+.pg-programme .pg-tt{font-weight:600;color:var(--ink)}
+.pg-programme .pg-sm{font:400 13px/1.4 var(--fm);color:var(--mut)}
+.pg-programme .pg-tab.on .pg-yr,.pg-programme .pg-tab.on .pg-tt{color:#fff}
+.pg-programme .pg-tab.on .pg-sm{color:var(--pale)}
+
+/* ---------- Panneau de l'année ---------- */
+.pg-programme .pg-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:36px}
+.pg-programme .pg-panel-in{display:flex;flex-direction:column;gap:32px}
+.pg-programme .pg-lead{font:600 clamp(19px,1.7vw,24px)/1.4 var(--fh);letter-spacing:-.01em;color:var(--ink);max-width:46ch;text-wrap:pretty}
+.pg-programme .pg-panel h3{font:700 17px/1.3 var(--fh);letter-spacing:-.005em;color:var(--ink)}
+.pg-programme .pg-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:28px 40px}
+.pg-programme .pg-cols>div{display:flex;flex-direction:column;gap:12px}
+.pg-programme .pg-cols p{color:var(--txt)}
+.pg-programme .pg-cols p b{font-weight:600;color:var(--e)}
+.pg-programme .pg-ticks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pg-programme .pg-ticks li{display:flex;gap:12px;align-items:flex-start}
+.pg-programme .pg-tick{flex:none;width:10px;height:10px;margin-top:9px;border-radius:50%;border:2.5px solid var(--e)}
+.pg-programme .pg-tick svg{display:none}
+
+/* Matières de l'année par domaine */
+.pg-programme .pg-mat{display:flex;flex-direction:column;gap:14px;padding-top:28px;border-top:1px solid var(--line)}
+.pg-programme .pg-bar{display:flex;gap:3px;height:40px;border-radius:10px;overflow:hidden}
+.pg-programme .pg-bar span{min-width:34px;display:grid;place-items:center;color:#fff;font:600 15px/1 var(--fb)}
+.pg-programme .pg-legend{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:var(--mut)}
+.pg-programme .pg-legend li{display:flex;align-items:center;gap:8px}
+.pg-programme .pg-legend li>span{flex:none;width:10px;height:10px;border-radius:50%}
+.pg-programme .pg-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px/1.2 var(--fb);text-decoration:none;background:#fff;color:var(--h);border:2px solid var(--h);align-self:flex-start;margin-top:6px;transition:background .2s}
+.pg-programme .pg-btn:hover{background:var(--glass);color:var(--h)}
+
+/* ---------- Compétences et évaluation ---------- */
+.pg-programme .pg-sec{padding-top:72px;display:flex;flex-direction:column;gap:28px}
+.pg-programme .pg-comp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:16px}
+.pg-programme .pg-comp li{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.pg-programme .pg-num{font:800 44px/1 var(--fh);letter-spacing:-.03em;color:var(--sage)}
+.pg-programme .pg-comp h3{font:700 17px/1.3 var(--fh);color:var(--h)}
+.pg-programme .pg-comp p{font-size:15px;line-height:1.5;color:var(--mut)}
+.pg-programme .pg-eval{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.pg-programme .pg-eval article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pg-programme .pg-letter{font:500 13px/1 var(--fm);letter-spacing:.1em;color:var(--e)}
+.pg-programme .pg-eval h3{font:700 20px/1.25 var(--fh);letter-spacing:-.01em;color:var(--ink)}
+.pg-programme .pg-eval p{color:var(--txt)}
+
+/* ==========================================================================
+   Téléphone
+   ========================================================================== */
+@media(max-width:760px){
+  .pg-programme{display:flex;flex-direction:column;gap:32px}
+  .pg-programme .h2{font-size:clamp(19px,5.4vw,21px);line-height:1.2;overflow-wrap:break-word}
+
+  /* Années : bande de cartes qui défile horizontalement */
+  .pg-programme .pg-years{padding-top:0;gap:14px}
+  .pg-programme .pg-tabs,
+  .pg-programme .pg-comp,
+  .pg-programme .pg-eval{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px;scrollbar-width:none}
+  .pg-programme .pg-tabs::-webkit-scrollbar,
+  .pg-programme .pg-comp::-webkit-scrollbar,
+  .pg-programme .pg-eval::-webkit-scrollbar{display:none}
+  .pg-programme .pg-tabs{gap:10px;padding-bottom:4px}
+  .pg-programme .pg-tab{flex:0 0 62%;scroll-snap-align:start;gap:3px;padding:14px 16px;border-radius:18px}
+  .pg-programme .pg-yr{font-size:24px}
+  .pg-programme .pg-tt{font-size:15px}
+  .pg-programme .pg-sm{font-size:12px}
+
+  .pg-programme .pg-panel{padding:18px}
+  .pg-programme .pg-panel-in{gap:22px}
+  .pg-programme .pg-lead{font-size:18px}
+  .pg-programme .pg-panel h3{line-height:1.25;letter-spacing:-.01em;overflow-wrap:break-word}
+  .pg-programme .pg-cols{display:flex;flex-direction:column;gap:22px}
+  .pg-programme .pg-cols>div{gap:10px}
+  .pg-programme .pg-ticks{gap:10px}
+  .pg-programme .pg-tick{display:grid;place-items:center;width:22px;height:22px;margin-top:1px;border:0;background:var(--glass);color:var(--h)}
+  .pg-programme .pg-tick svg{display:block}
+  .pg-programme .pg-mat{gap:12px;padding-top:20px}
+  .pg-programme .pg-bar{height:36px}
+  .pg-programme .pg-bar span{min-width:30px;font-size:14px}
+  .pg-programme .pg-legend{flex-direction:column;flex-wrap:nowrap;gap:6px;font-size:14.5px}
+  .pg-programme .pg-btn{display:flex;align-self:stretch;gap:10px;min-height:54px;padding:10px 18px;border-radius:16px;border-width:1.5px;font-size:17px;text-align:center;margin-top:0}
+
+  /* Compétences et évaluation : bandes de cartes */
+  .pg-programme .pg-sec{padding-top:0;gap:14px}
+  .pg-programme .pg-comp li,
+  .pg-programme .pg-eval article{flex:0 0 clamp(210px,70%,310px);min-width:0;scroll-snap-align:start;border-radius:20px;padding:18px;gap:10px}
+  .pg-programme .pg-comp .lift:hover,
+  .pg-programme .pg-eval .lift:hover{transform:none;box-shadow:none}
+  .pg-programme .pg-num{font-size:34px}
+  .pg-programme .pg-comp h3,
+  .pg-programme .pg-eval h3{font-size:17px;line-height:1.25;letter-spacing:-.01em;color:var(--ink);overflow-wrap:break-word}
+  .pg-programme .pg-comp p,
+  .pg-programme .pg-eval p{font-size:15.5px;line-height:1.5;color:var(--txt)}
+  .pg-programme .pg-letter{display:none}
+}

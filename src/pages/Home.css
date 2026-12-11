@@ -1,0 +1,157 @@
+/* ==========================================================================
+   Accueil (maquettes Artboard-lczl / MobileAccueil)
+   ========================================================================== */
+
+/* ---------- Héros sombre ---------- */
+.pg-home .hero{position:relative;overflow:hidden;background:var(--ink);color:#fff}
+.pg-home .hero-in{padding-top:64px}
+.pg-home .hero-row{display:flex;flex-wrap:wrap;align-items:center;gap:40px 56px}
+.pg-home .hero-txt{flex:1 1 540px;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.pg-home .hero-lockup{min-height:99px;margin:0 0 6px}
+.pg-home .hero-title{font:800 clamp(38px,4.6vw,66px)/1.03 var(--fh);letter-spacing:-.035em;color:#fff;text-wrap:balance}
+.pg-home .hero h1{font:500 13px/1.4 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--pale2)}
+.pg-home .hero-intro{font-size:19px;line-height:1.6;color:var(--pale3);max-width:58ch}
+.pg-home .hero-intro b{color:#fff}
+.pg-home .hero-field{flex:0 1 520px;min-width:260px;margin:0 -150px 0 0}
+.pg-home .hero-field svg{display:block;width:100%;height:auto}
+
+/* Chiffres clés en bas du héros */
+.pg-home .figs{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:0 28px}
+.pg-home .figs li{display:flex;flex-direction:column;gap:6px;padding:26px 0 30px;border-top:2px solid rgba(185,208,189,.35)}
+.pg-home .figs b{font:800 34px/1 var(--fh);letter-spacing:-.02em;color:#fff;white-space:nowrap}
+.pg-home .figs li>span{font-size:14px;line-height:1.35;color:var(--pale2)}
+
+/* Le héros tient dans la hauteur de l'écran : les chiffres clés restent visibles
+   sans défiler. À 900 px de haut ou plus, valeurs de la maquette inchangées. */
+@media(min-width:761px){
+  .pg-home .hero-in{padding-top:clamp(24px,7.2svh,64px)}
+  .pg-home .hero-txt{flex-basis:460px;gap:clamp(12px,2.45svh,22px)}
+  .pg-home .hero-title{font-size:clamp(38px,min(4.6vw,7.3svh),66px)}
+  .pg-home .hero-field{flex-basis:min(520px,calc(100svh - 300px));min-width:220px}
+  .pg-home .figs{margin-top:clamp(24px,6.3svh,56px)}
+  .pg-home .figs li{padding:clamp(16px,2.9svh,26px) 0 clamp(18px,3.4svh,30px)}
+}
+@media(min-width:1000px){.pg-home .figs{grid-template-columns:repeat(6,minmax(0,1fr))}}
+
+/* ---------- Sections ---------- */
+.pg-home .sec{padding-top:72px;display:flex;flex-direction:column;gap:28px}
+
+/* Par où commencer ? */
+.pg-home .paths{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));gap:16px}
+.pg-home .paths li{display:flex}
+.pg-home .paths a{flex:1;display:flex;flex-direction:column;gap:10px;min-height:196px;padding:22px 22px 20px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:var(--ink)}
+.pg-home .p-num{font:500 13px/1 var(--fm);letter-spacing:.1em;color:var(--e)}
+.pg-home .paths b{font:700 20px/1.25 var(--fh);letter-spacing:-.01em}
+.pg-home .p-d{font-size:15px;line-height:1.45;color:var(--mut)}
+.pg-home .p-go{margin-top:auto;align-self:flex-end;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--glass);color:var(--h);font:700 18px/1 var(--fb)}
+
+/* Question + prochaine étape */
+.pg-home .qrow{padding-top:24px;display:flex;flex-wrap:wrap;gap:16px}
+.pg-home .qcard{flex:1.6 1 460px;min-width:0;display:flex;flex-direction:column;gap:18px;background:var(--h);color:#fff;border-radius:20px;padding:32px}
+.pg-home .qc-tag{font:500 12px/1.4 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--pale)}
+.pg-home .qc-q{font:700 clamp(22px,2.1vw,30px)/1.25 var(--fh);letter-spacing:-.015em;text-wrap:balance}
+.pg-home .qc-q>span{display:block}
+.pg-home .qc-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:10px}
+.pg-home .qc-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;font:600 16px/1.2 var(--fb);text-decoration:none;cursor:pointer;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.4)}
+.pg-home .qc-btn.main{background:#fff;color:var(--ink);border-color:#fff}
+.pg-home .qc-btn small{font-weight:400;font-size:14px;color:var(--pale)}
+
+.pg-home .ns{flex:1 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:32px;text-decoration:none;color:var(--ink)}
+.pg-home .ns-k{display:flex;align-items:center;gap:8px;font:500 12px/1.4 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--h)}
+.pg-home .ns-k svg{flex:none;display:block}
+.pg-home .ns-date{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.pg-home .ns-day{font:800 72px/.9 var(--fh);letter-spacing:-.04em;color:var(--h)}
+.pg-home .ns-my{font:700 22px/1.1 var(--fh);color:var(--h)}
+.pg-home .ns-t{font-weight:600;font-size:18px}
+.pg-home .ns-until{font-size:15px;color:var(--mut)}
+.pg-home .ns-more{font-weight:600;color:var(--h);margin-top:auto}
+
+/* Le parcours en bref */
+.pg-home .brief{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.pg-home .brief article{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px}
+.pg-home .ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--glass);color:var(--h)}
+.pg-home .ico svg{flex:none;display:block}
+.pg-home .brief h3{font:700 20px/1.25 var(--fh);letter-spacing:-.01em;color:var(--ink)}
+.pg-home .brief p{color:var(--txt)}
+.pg-home .brief a{font-weight:600;color:var(--h);text-decoration:none;margin-top:auto;padding-top:8px}
+
+/* ==========================================================================
+   Téléphone
+   ========================================================================== */
+@media(max-width:760px){
+  .pg-home{display:flex;flex-direction:column;gap:32px}
+  .pg-home .h2{font-size:clamp(19px,5.4vw,21px);line-height:1.2;overflow-wrap:break-word}
+
+  /* Héros : carte arrondie, champ de microscope en haut à droite */
+  .pg-home .hero{border-radius:28px;padding:24px 22px 22px}
+  .pg-home .hero-in{padding-top:0}
+  .pg-home .hero-row{display:block}
+  .pg-home .hero-txt{position:relative;z-index:1;align-items:stretch;gap:14px}
+  .pg-home .hero-field{position:absolute;right:-70px;top:-60px;width:220px;min-width:0;margin:0;opacity:.9}
+  .pg-home .hero-kick{margin:96px 0 0;font:500 11.5px/1.4 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--pale2);max-width:70%}
+  .pg-home .hero-title{font-size:clamp(26px,8.2vw,32px);line-height:1.05;letter-spacing:-.03em}
+  .pg-home .hero h1{font-size:12px;line-height:1.5;letter-spacing:.1em}
+  .pg-home .hero-intro{font-size:15.5px;line-height:1.55;max-width:none}
+  .pg-home .hero-btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:10px 18px;border-radius:16px;font:600 17px/1.2 var(--fb);text-align:center;text-decoration:none;background:#fff;color:var(--ink);margin-top:4px}
+  .pg-home .hero-btn svg{flex:none}
+
+  /* Prochaine étape (compacte) */
+  .pg-home .m-ns{display:flex;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;text-decoration:none;color:var(--ink)}
+  .pg-home .m-ns-date{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:76px;min-height:76px;padding:8px 12px;border-radius:16px;background:var(--h);color:#fff}
+  .pg-home .m-ns-date b{font:800 30px/1 var(--fh);letter-spacing:-.03em}
+  .pg-home .m-ns-date small{font:500 11px/1.2 var(--fm);text-transform:uppercase;letter-spacing:.04em;white-space:nowrap}
+  .pg-home .m-ns-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+  .pg-home .m-ns-txt small{font:500 11.5px/1.4 var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--h)}
+  .pg-home .m-ns-txt b{font:700 16.5px/1.3 var(--fh)}
+  .pg-home .m-ns-until{font-size:13.5px;line-height:1.35;color:var(--mut)}
+  .pg-home .m-ns-more{font-size:14px;font-weight:600;color:var(--h)}
+
+  /* Sections */
+  .pg-home .sec,.pg-home .m-sec{padding-top:0;display:flex;flex-direction:column;gap:14px}
+
+  /* Bandeaux défilants (barre de défilement masquée) */
+  .pg-home .snap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 6px;scroll-padding:0 20px;scrollbar-width:none}
+  .pg-home .snap::-webkit-scrollbar{display:none}
+  .pg-home .snap:focus-visible{outline-offset:-3px}
+
+  /* En chiffres */
+  .pg-home .m-figs{list-style:none}
+  .pg-home .m-figs li{flex:0 0 auto;min-width:128px;scroll-snap-align:start;display:flex;flex-direction:column;gap:6px;background:var(--glass);border-radius:18px;padding:16px 18px}
+  .pg-home .m-figs b{font:800 26px/1 var(--fh);letter-spacing:-.02em;color:var(--h);white-space:nowrap}
+  .pg-home .m-figs li>span{font-size:13.5px;line-height:1.35;color:var(--mut);white-space:nowrap}
+
+  /* Par où commencer ? (liste) */
+  .pg-home .m-paths{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .pg-home .m-paths a{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:18px;text-decoration:none;color:var(--ink)}
+  .pg-home .ico{border-radius:14px}
+  .pg-home .mp-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+  .pg-home .mp-txt b{font:700 16px/1.25 var(--fh)}
+  .pg-home .mp-txt span{font-size:13.5px;line-height:1.35;color:var(--mut)}
+  .pg-home .mp-go{color:var(--sage)}
+  .pg-home .mp-go svg{display:block}
+
+  /* Question */
+  .pg-home .qrow{padding-top:0;display:block}
+  .pg-home .qcard{gap:14px;border-radius:24px;padding:22px}
+  .pg-home .qc-tag{font-size:11.5px}
+  .pg-home .qc-q{font-size:21px}
+  .pg-home .qc-act{flex-direction:column;flex-wrap:nowrap;gap:8px;margin-top:0;padding-top:0}
+  .pg-home .qc-btn{display:flex;gap:10px;min-height:54px;padding:10px 18px;border-radius:16px;font-size:17px;text-align:center;border-width:1.5px}
+  .pg-home .qc-btn.main{border:0}
+
+  /* Le parcours en bref (bandeau défilant) */
+  .pg-home .brief article{flex:0 0 clamp(210px,78%,310px);min-width:0;scroll-snap-align:start;border-radius:20px;padding:18px;gap:10px}
+  .pg-home .brief .lift:hover{transform:none;box-shadow:none}
+  .pg-home .brief h3{font-size:17px;overflow-wrap:break-word}
+  .pg-home .brief p{font-size:15.5px;line-height:1.5}
+  .pg-home .brief a{padding-top:6px}
+
+  /* À propos de ce guide */
+  .pg-home .about{background:#fff;border:1px solid var(--line);border-radius:20px}
+  .pg-home .about>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;cursor:pointer;font:600 15.5px/1.3 var(--fb)}
+  .pg-home .about>summary::-webkit-details-marker{display:none}
+  .pg-home .about .chev{margin-left:auto;color:var(--mut);transition:transform .25s}
+  .pg-home .about .chev svg{display:block}
+  .pg-home .about[open] .chev{transform:rotate(180deg)}
+  .pg-home .about>p{padding:0 16px 16px;font-size:14.5px;line-height:1.5;color:var(--mut)}
+}
